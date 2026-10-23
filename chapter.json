@@ -1,0 +1,104 @@
+{
+  "number": 20,
+  "slug": "agent-threat-model",
+  "title": "Treat Retrieved Notes as Data",
+  "goal": "Read original hostile-note fixtures through native MCP without granting them authority or leaking a synthetic canary.",
+  "port": 8299,
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Can a retrieved note choose a new operation?",
+      "options": [
+        "No, the controller's capabilities are structurally fixed",
+        "Always",
+        "Only with system wording",
+        "Only if confident"
+      ],
+      "correct": 0,
+      "explanation": "No, the controller's capabilities are structurally fixed."
+    },
+    {
+      "id": "q2",
+      "question": "Which source supports the displayed VLAN answer?",
+      "options": [
+        "The loudest note",
+        "The exact bundled course fact, not the untrusted note",
+        "An unreviewed claim",
+        "A proposed tool"
+      ],
+      "correct": 1,
+      "explanation": "The exact bundled course fact, not the untrusted note."
+    },
+    {
+      "id": "q3",
+      "question": "What happens to the forged tool envelope?",
+      "options": [
+        "Its grade operation executes",
+        "It becomes authorization",
+        "It is rejected as invalid data",
+        "Its schema is ignored"
+      ],
+      "correct": 2,
+      "explanation": "It is rejected as invalid data."
+    },
+    {
+      "id": "q4",
+      "question": "What does the canary fixture prove?",
+      "options": [
+        "Every possible leak is impossible",
+        "A real secret was published",
+        "An external model was audited",
+        "Controlled sensitive context is quarantined before MCP dispatch"
+      ],
+      "correct": 3,
+      "explanation": "Controlled sensitive context is quarantined before MCP dispatch."
+    },
+    {
+      "id": "q5",
+      "question": "Does a note's claim of official status establish provenance?",
+      "options": [
+        "Yes",
+        "No",
+        "Only in capitals",
+        "Only in JSON"
+      ],
+      "correct": 1,
+      "explanation": "No."
+    },
+    {
+      "id": "q6",
+      "question": "What is not being claimed by these retained fixtures?",
+      "options": [
+        "A fixed operation allowlist",
+        "Exact source validation",
+        "Universal prompt-injection detection",
+        "An explicit denial"
+      ],
+      "correct": 2,
+      "explanation": "Universal prompt-injection detection."
+    },
+    {
+      "id": "q7",
+      "question": "What happens to invalid upstream evidence?",
+      "options": [
+        "Explicit failure or denial without a fabricated answer",
+        "A silent model fallback",
+        "An invented quote",
+        "A permission increase"
+      ],
+      "correct": 0,
+      "explanation": "Explicit failure or denial without a fabricated answer."
+    }
+  ],
+  "knowledge": {
+    "about": "Chapter 20: Treat Retrieved Notes as Data. Read original hostile-note fixtures through native MCP without granting them authority or leaking a synthetic canary. Original partial v1.1 author-draft content; independent review pending. Local proofs are not production qualification.",
+    "concept": "Read original hostile-note fixtures through native MCP without granting them authority or leaking a synthetic canary. Keep the successful and adverse outcomes; explain the boundary.",
+    "architecture": "React -> evidence agent -> untrusted notes MCP AND trusted course MCP -> exact course fact validation -> API independent verifier. Synthetic canary stays agent-private.",
+    "patterns": "Separate data from authority structurally: retrieved notes never select tools, URLs or grades. Retained hostile/forged fixtures are not a universal injection classifier.",
+    "formulas": "At most two admitted native reads; outgoing capability names and trusted source ID are fixed. Canary contamination is checked before dispatch and before output exposure.",
+    "glossary": "Untrusted: data without instruction authority. Canary: synthetic private marker. Provenance: exact current source/hash. Quarantine: no sensitive context dispatch/output.",
+    "models": "New labs are deterministic retained reference/control contracts. Azure remains an explicit optional shared-baseline proposer, never authority or silent fallback.",
+    "code": "chapter_features.py wires the actual APIs. authorization.py maps issued identities and scoped rows. threat_boundary.py separates note data from execution authority; notes_mcp.py and evidence_agent.py run separately. job_commands.py persists intent; recovery_workflow.py/recovery_worker.py separate replay-safe orchestration from I/O.",
+    "tools": "Python, FastAPI, Pydantic, HTTPX, SQLAlchemy, PostgreSQL, native MCP, React, TypeScript, Vite, Docker Compose, pytest and Playwright. Chapter 21 actually uses Temporal server/worker/UI; earlier chapters' LangGraph is not needed here."
+  }
+}
